@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Report README Generator - ITC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1000px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .problem-textarea {
+            width: 100%;
+            height: 250px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            resize: vertical;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .problem-textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .problem-textarea::placeholder {
+            color: #aaa;
+        }
+
+        .upload-zone {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: #1e3c72;
+            background: rgba(30, 60, 114, 0.05);
+        }
+
+        .upload-zone.dragover {
+            transform: scale(1.02);
+        }
+
+        .upload-zone .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-zone p {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .upload-zone .browse-btn {
+            color: #1e3c72;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-list {
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .file-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-name {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .file-icon {
+            color: #1e3c72;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .file-controls {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .file-controls label {
+            font-size: 12px;
+            color: #666;
+            padding-top: 8px;
+        }
+
+        .file-controls select,
+        .file-controls textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .file-controls select {
+            cursor: pointer;
+        }
+
+        .file-controls textarea {
+            font-family: 'Consolas', monospace;
+            height: 60px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .preview-section {
+            grid-column: 1 / -1;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .preview-header h2 {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .copy-btn:hover {
+            background: #219a52;
+        }
+
+        .download-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #2980b9;
+        }
+
+        .preview-content {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 300px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .preview-content pre {
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: #27ae60;
+        }
+
+        .toast.error {
+            background: #e74c3c;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+
+        .preview-content::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+
+        .preview-content::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .section-divider {
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+            padding-top: 20px;
+        }
+
+        .format-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .format-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .format-btn:hover {
+            border-color: #1e3c72;
+        }
+
+        .format-btn.active {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+        }
+
+        .help-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ITC Lab Report Generator</h1>
+        <p class="subtitle">Generate README.md files for your programming lab reports</p>
+
+        <div class="main-content">
+            <!-- Student Info Section -->
+            <div class="card">
+                <h2><span class="icon">&#128100;</span> Student Information</h2>
+
+                <div class="form-group">
+                    <label for="studentName">Name</label>
+                    <input type="text" id="studentName" placeholder="e.g., HAI Monyoudom">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" placeholder="e.g., p20240002">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentGroup">Group</label>
+                        <input type="text" id="studentGroup" placeholder="e.g., SE (Software Engineering)">
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2><span class="icon">&#128218;</span> Lab Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="labNumber">Lab Number</label>
+                        <input type="text" id="labNumber" placeholder="e.g., LAB02 or TP03">
+                    </div>
+                    <div class="form-group">
+                        <label for="courseName">Course Name</label>
+                        <input type="text" id="courseName" placeholder="e.g., Data Structures and Algorithms">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lecturerName">Lecturer</label>
+                    <input type="text" id="lecturerName" placeholder="e.g., SEAK Leng">
+                </div>
+
+                <div class="form-group">
+                    <label for="githubUrl">GitHub Repository URL</label>
+                    <input type="text" id="githubUrl" placeholder="e.g., https://github.com/username/repo.git">
+                </div>
+
+                <div class="form-group">
+                    <label for="defaultLang">Default Programming Language</label>
+                    <select id="defaultLang">
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="c">C</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Problem Input Section -->
+            <div class="card">
+                <h2><span class="icon">&#128221;</span> Lab Problems</h2>
+
+                <div class="help-box">
+                    <strong>Tip:</strong> Copy text from your PDF and paste here. The system auto-detects formats like:
+                    <br>- <code>Lab02.1</code>, <code>Lab02.2</code> (OOP style)
+                    <br>- <code>1.</code>, <code>2.</code>, <code>3.</code> (Numbered list)
+                    <br>- <code>Problem 1</code>, <code>Problem 2</code>
+                    <br>- <code>Exercise 1</code>, <code>Exercise 2</code>
+                </div>
+
+                <div class="form-group">
+                    <label>Problem Format</label>
+                    <div class="format-selector">
+                        <button class="format-btn active" data-format="auto">Auto Detect</button>
+                        <button class="format-btn" data-format="labxx">Lab02.1, Lab02.2</button>
+                        <button class="format-btn" data-format="numbered">1. 2. 3.</button>
+                        <button class="format-btn" data-format="problem">Problem 1, 2</button>
+                        <button class="format-btn" data-format="exercise">Exercise 1, 2</button>
+                    </div>
+                </div>
+
+                <textarea
+                    class="problem-textarea"
+                    id="problemInput"
+                    placeholder="Paste your lab problems here...
+
+Example Format 1 (OOP Lab):
+Lab02.1. Hello One's Name
+Implement an application Java that displays 'Hello <input_name>!'
+
+Lab02.2. Currency converter
+Write a program in Java to convert money...
+
+Example Format 2 (Data Structures):
+1. Write a C++ program to create three integer numbers...
+
+2. Write a C++ program to get a number from user..."></textarea>
+                <p class="info-text">Supports multiple problem formats - auto-detected or select manually above</p>
+            </div>
+
+            <!-- File Upload Section -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2><span class="icon">&#128193;</span> Source Code Files & Output</h2>
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">&#128194;</div>
+                    <p>Drag & drop your source files here (multiple files supported)</p>
+                    <p>or <span class="browse-btn">browse files</span></p>
+                    <p style="font-size: 12px; color: #999; margin-top: 10px;">
+                        Supports: .java, .cpp, .c, .py, .js and more
+                    </p>
+                </div>
+                <input type="file" class="file-input" id="fileInput" multiple
+                       accept=".java,.py,.cpp,.c,.js,.ts,.cs,.go,.rb,.php,.swift,.kt,.h,.hpp">
+
+                <div class="file-list" id="fileList"></div>
+
+                <button class="generate-btn" id="generateBtn">Generate README</button>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="card preview-section" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <h2><span class="icon">&#128065;</span> README Preview</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn copy-btn" id="copyBtn">
+                            <span>&#128203;</span> Copy to Clipboard
+                        </button>
+                        <button class="action-btn download-btn" id="downloadBtn">
+                            <span>&#11015;</span> Download .md
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-content">
+                    <pre id="previewText"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        const uploadedFiles = new Map();
+        let generatedReadme = '';
+        let selectedFormat = 'auto';
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const studentName = document.getElementById('studentName');
+        const studentId = document.getElementById('studentId');
+        const studentGroup = document.getElementById('studentGroup');
+        const labNumber = document.getElementById('labNumber');
+        const courseName = document.getElementById('courseName');
+        const lecturerName = document.getElementById('lecturerName');
+        const githubUrl = document.getElementById('githubUrl');
+        const defaultLang = document.getElementById('defaultLang');
+        const problemInput = document.getElementById('problemInput');
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const generateBtn = document.getElementById('generateBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewText = document.getElementById('previewText');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const toast = document.getElementById('toast');
+        const formatBtns = document.querySelectorAll('.format-btn');
+
+        // ============================================
+        // FORMAT SELECTOR
+        // ============================================
+        formatBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                formatBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedFormat = btn.dataset.format;
+            });
+        });
+
+        // ============================================
+        // FILE UPLOAD HANDLERS
+        // ============================================
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedFiles.set(file.name, {
+                        content: e.target.result,
+                        output: '',
+                        problemNum: extractProblemNumber(file.name)
+                    });
+                    renderFileList();
+                };
+                reader.onerror = () => showToast(`Error reading: ${file.name}`, 'error');
+                reader.readAsText(file);
+            });
+        }
+
+        function extractProblemNumber(filename) {
+            // Try to extract number from filename
+            // Supports: task1, problem2, exercise3, lab4, q5, ex6, etc.
+            const match = filename.match(/(?:task|problem|exercise|lab|ex|q)?[_-]?(\d+)/i);
+            return match ? match[1] : '';
+        }
+
+        function renderFileList() {
+            fileList.innerHTML = '';
+            const problems = parseProblems(problemInput.value);
+            const problemOptions = problems.map((p, i) =>
+                `<option value="${p.id}">${p.label}</option>`
+            ).join('');
+
+            uploadedFiles.forEach((data, filename) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+
+                // Try to auto-select matching problem by number
+                let selectedProblem = '';
+                if (data.problemNum) {
+                    // Match task1 → Problem 1, Exercise 1, Lab02.1, etc.
+                    const match = problems.find(p => String(p.number) === data.problemNum);
+                    if (match) selectedProblem = match.id;
+                }
+
+                fileItem.innerHTML = `
+                    <div class="file-header">
+                        <span class="file-info">
+                            <span class="file-icon">&#128196;</span>
+                            <span class="file-name">${filename}</span>
+                        </span>
+                        <button class="remove-btn" data-filename="${filename}" title="Remove">&#10005;</button>
+                    </div>
+                    <div class="file-controls">
+                        <label>Assign to:</label>
+                        <select class="problem-select" data-filename="${filename}">
+                            <option value="">-- Select Problem --</option>
+                            ${problemOptions}
+                        </select>
+                        <label>Output:</label>
+                        <textarea class="output-textarea" data-filename="${filename}"
+                            placeholder="Paste terminal output here...">${data.output}</textarea>
+                    </div>
+                `;
+                fileList.appendChild(fileItem);
+
+                // Set selected value after DOM is ready
+                setTimeout(() => {
+                    const select = fileItem.querySelector('.problem-select');
+                    if (selectedProblem) select.value = selectedProblem;
+                }, 0);
+            });
+
+            // Event listeners
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    uploadedFiles.delete(e.target.dataset.filename);
+                    renderFileList();
+                });
+            });
+
+            document.querySelectorAll('.problem-select').forEach(select => {
+                select.addEventListener('change', (e) => {
+                    const filename = e.target.dataset.filename;
+                    const data = uploadedFiles.get(filename);
+                    if (data) data.assignedProblem = e.target.value;
+                });
+            });
+
+            document.querySelectorAll('.output-textarea').forEach(textarea => {
+                textarea.addEventListener('input', (e) => {
+                    const filename = e.target.dataset.filename;
+                    const data = uploadedFiles.get(filename);
+                    if (data) data.output = e.target.value;
+                });
+            });
+        }
+
+        // ============================================
+        // PROBLEM PARSING - Multiple Formats
+        // ============================================
+        function parseProblems(text) {
+            if (!text.trim()) return [];
+
+            let format = selectedFormat;
+
+            // Auto-detect format
+            if (format === 'auto') {
+                if (/lab\d+\.\d+/i.test(text)) {
+                    format = 'labxx';
+                } else if (/exercise\s*\d+/i.test(text)) {
+                    format = 'exercise';
+                } else if (/problem\s*\d+/i.test(text)) {
+                    format = 'problem';
+                } else if (/^\s*\d+\.\s+\w/m.test(text)) {
+                    format = 'numbered';
+                } else {
+                    format = 'numbered'; // Default fallback
+                }
+            }
+
+            let regex, problems = [];
+
+            switch (format) {
+                case 'labxx':
+                    // Format: Lab02.1, Lab02.2, etc.
+                    regex = /[❖*]?\s*lab(\d+)\.(\d+)[.\s]+([^\n❖*]+)/gi;
+                    let labMatch;
+                    while ((labMatch = regex.exec(text)) !== null) {
+                        const labNum = labMatch[1];
+                        const problemNum = labMatch[2];
+                        const title = labMatch[3].trim();
+                        const startIdx = labMatch.index + labMatch[0].length;
+                        problems.push({
+                            id: `lab${labNum}.${problemNum}`,
+                            label: `Lab${labNum}.${problemNum} - ${title.substring(0, 30)}...`,
+                            number: problemNum,
+                            labNumber: labNum,
+                            title: title,
+                            startIndex: startIdx
+                        });
+                    }
+                    // Extract problem text
+                    for (let i = 0; i < problems.length; i++) {
+                        const start = problems[i].startIndex;
+                        const end = i < problems.length - 1 ?
+                            text.lastIndexOf('Lab', problems[i + 1].startIndex - 10) : text.length;
+                        problems[i].text = text.substring(start, end).trim()
+                            .replace(/^[\s\S]*?(?=\w)/m, '') // Clean up
+                            .replace(/❖[\s\S]*$/m, ''); // Remove next problem marker
+                    }
+                    break;
+
+                case 'numbered':
+                    // Format: 1. 2. 3. etc.
+                    regex = /(?:^|\n)\s*(\d+)\.\s+/g;
+                    let numMatches = [...text.matchAll(regex)];
+
+                    for (let i = 0; i < numMatches.length; i++) {
+                        const match = numMatches[i];
+                        const num = match[1];
+                        const startIdx = match.index + match[0].length;
+                        const endIdx = i < numMatches.length - 1 ? numMatches[i + 1].index : text.length;
+                        const problemText = text.substring(startIdx, endIdx).trim();
+                        const firstLine = problemText.split('\n')[0].substring(0, 50);
+
+                        problems.push({
+                            id: `problem${num}`,
+                            label: `Problem ${num} - ${firstLine}...`,
+                            number: num,
+                            title: `Problem ${num}`,
+                            text: problemText
+                        });
+                    }
+                    break;
+
+                case 'problem':
+                default:
+                    // Format: Problem 1, Problem 2, etc.
+                    regex = /problem\s*(\d+)[:\.\s]*/gi;
+                    let probMatches = [...text.matchAll(regex)];
+
+                    for (let i = 0; i < probMatches.length; i++) {
+                        const match = probMatches[i];
+                        const num = match[1];
+                        const startIdx = match.index + match[0].length;
+                        const endIdx = i < probMatches.length - 1 ? probMatches[i + 1].index : text.length;
+                        const problemText = text.substring(startIdx, endIdx).trim();
+
+                        problems.push({
+                            id: `problem${num}`,
+                            label: `Problem ${num}`,
+                            number: num,
+                            title: `Problem ${num}`,
+                            text: problemText
+                        });
+                    }
+                    break;
+
+                case 'exercise':
+                    // Format: Exercise 1, Exercise 2, etc.
+                    regex = /exercise\s*(\d+)[:\.\s]*/gi;
+                    let exerMatches = [...text.matchAll(regex)];
+
+                    for (let i = 0; i < exerMatches.length; i++) {
+                        const match = exerMatches[i];
+                        const num = match[1];
+                        const startIdx = match.index + match[0].length;
+                        const endIdx = i < exerMatches.length - 1 ? exerMatches[i + 1].index : text.length;
+                        const exerciseText = text.substring(startIdx, endIdx).trim();
+
+                        problems.push({
+                            id: `exercise${num}`,
+                            label: `Exercise ${num}`,
+                            number: num,
+                            title: `Exercise ${num}`,
+                            text: exerciseText
+                        });
+                    }
+                    break;
+            }
+
+            return problems;
+        }
+
+        // ============================================
+        // FILE MATCHING
+        // ============================================
+        function findMatchingFile(problemId, problemNumber) {
+            // First check if file is manually assigned
+            for (const [filename, data] of uploadedFiles) {
+                if (data.assignedProblem === problemId) {
+                    return { filename, content: data.content, output: data.output };
+                }
+            }
+            // Fallback: match by number (task1.cpp → Problem 1, Exercise 1, Lab02.1, etc.)
+            for (const [filename, data] of uploadedFiles) {
+                if (data.problemNum === String(problemNumber) && !data.assignedProblem) {
+                    return { filename, content: data.content, output: data.output };
+                }
+            }
+            return null;
+        }
+
+        function getLanguageFromExtension(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            const langMap = {
+                'java': 'java', 'py': 'python', 'cpp': 'cpp', 'c': 'c',
+                'js': 'javascript', 'ts': 'typescript', 'cs': 'csharp',
+                'go': 'go', 'rb': 'ruby', 'php': 'php', 'swift': 'swift',
+                'kt': 'kotlin', 'h': 'c', 'hpp': 'cpp'
+            };
+            return langMap[ext] || ext;
+        }
+
+        // ============================================
+        // README GENERATION
+        // ============================================
+        function generateReadme() {
+            const problemText = problemInput.value.trim();
+
+            if (!problemText) {
+                showToast('Please enter lab problems first', 'error');
+                return;
+            }
+
+            const problems = parseProblems(problemText);
+
+            if (problems.length === 0) {
+                showToast('No problems detected. Check the format or select manually.', 'error');
+                return;
+            }
+
+            // Refresh file assignments
+            document.querySelectorAll('.problem-select').forEach(select => {
+                const filename = select.dataset.filename;
+                const data = uploadedFiles.get(filename);
+                if (data) data.assignedProblem = select.value;
+            });
+
+            let readme = '';
+
+            // Header Table
+            readme += '|||\n';
+            readme += '|---|---|\n';
+            readme += `|**NAME**|${studentName.value || 'Your Name'}|\n`;
+            readme += `|**ID**|${studentId.value || 'Your ID'}|\n`;
+            readme += `|**GROUP**|${studentGroup.value || 'Your Group'}|\n`;
+            readme += '\n---\n\n';
+
+            // Centered Lab Title
+            readme += '<div align="center">\n\n';
+            readme += '![ITC Logo](itc_logo.png)\n\n';
+            readme += `# ${labNumber.value || 'LAB'}\n\n`;
+            readme += `### ${courseName.value || 'Course Name'}\n\n`;
+            readme += `**Lecturer:** ${lecturerName.value || 'Lecturer Name'}\n\n`;
+            readme += '</div>\n\n';
+            readme += '---\n\n';
+
+            // GitHub
+            if (githubUrl.value) {
+                readme += `**Github repository :** ${githubUrl.value}\n\n`;
+            }
+
+            // Problems
+            const defLang = defaultLang.value;
+
+            problems.forEach(problem => {
+                // Problem header
+                if (problem.title && problem.title !== `Problem ${problem.number}` && problem.title !== `Exercise ${problem.number}`) {
+                    readme += `## ${problem.id.replace('lab', 'Lab').replace('problem', 'Problem ').replace('exercise', 'Exercise ')}. ${problem.title}\n\n`;
+                } else if (problem.id.startsWith('exercise')) {
+                    readme += `## Exercise ${problem.number}\n\n`;
+                } else {
+                    readme += `## Problem ${problem.number}\n\n`;
+                }
+
+                // Problem text in blockquote
+                const cleanText = (problem.text || '').replace(/Console:[\s\S]*$/i, '').trim();
+                if (cleanText) {
+                    readme += `> ${cleanText.replace(/\n/g, '\n> ')}\n\n`;
+                }
+
+                readme += '---\n\n';
+                readme += '## Solution\n\n';
+
+                const matchingFile = findMatchingFile(problem.id, problem.number);
+
+                if (matchingFile) {
+                    const language = getLanguageFromExtension(matchingFile.filename);
+                    readme += `### Source Code (${matchingFile.filename})\n\n`;
+                    readme += '```' + language + '\n';
+                    readme += matchingFile.content;
+                    if (!matchingFile.content.endsWith('\n')) readme += '\n';
+                    readme += '```\n\n';
+                    readme += '---\n\n';
+                    readme += '### Output\n\n';
+                    readme += '```terminal\n';
+                    readme += matchingFile.output || '[No output provided]';
+                    if (matchingFile.output && !matchingFile.output.endsWith('\n')) readme += '\n';
+                    readme += '```\n\n';
+                } else {
+                    readme += '### Source Code\n\n';
+                    readme += '```' + defLang + '\n';
+                    readme += '[No source code provided]\n';
+                    readme += '```\n\n';
+                    readme += '---\n\n';
+                    readme += '### Output\n\n';
+                    readme += '```terminal\n';
+                    readme += '[No output provided]\n';
+                    readme += '```\n\n';
+                }
+            });
+
+            generatedReadme = readme;
+            previewText.textContent = readme;
+            previewSection.style.display = 'block';
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+
+            showToast(`README generated with ${problems.length} problems!`, 'success');
+        }
+
+        // ============================================
+        // ACTION BUTTONS
+        // ============================================
+        async function copyToClipboard() {
+            if (!generatedReadme) {
+                showToast('Generate README first', 'error');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(generatedReadme);
+                showToast('Copied to clipboard!', 'success');
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = generatedReadme;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Copied to clipboard!', 'success');
+            }
+        }
+
+        function downloadReadme() {
+            if (!generatedReadme) {
+                showToast('Generate README first', 'error');
+                return;
+            }
+            const blob = new Blob([generatedReadme], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'README.md';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('README.md downloaded!', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        generateBtn.addEventListener('click', generateReadme);
+        copyBtn.addEventListener('click', copyToClipboard);
+        downloadBtn.addEventListener('click', downloadReadme);
+
+        // Re-render file list when problems change
+        problemInput.addEventListener('input', () => {
+            if (uploadedFiles.size > 0) {
+                renderFileList();
+            }
+        });
+
+        // Keyboard shortcut
+        problemInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                generateReadme();
+            }
+        });
+    </script>
+</body>
+</html>
